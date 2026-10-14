@@ -2,9 +2,12 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    private Rigidbody rb;
+    
      private float speed = 5f;
     [SerializeField] private KeyCode jumpKey = KeyCode.Space;
-    private Rigidbody rb;
+
+    private bool isGrounded = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -20,7 +23,7 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(jumpKey))
+        if (isGrounded && Input.GetKeyDown(jumpKey))
         {
             Debug.Log("Jump!");
             rb.AddForce(Vector3.up * 5f, ForceMode.Impulse);
@@ -38,5 +41,21 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity.y,   // manté la gravetat
             dir.z * speed * -1
         );
+    }
+
+    
+    private void OnCollisionStay(Collision other)
+    {
+        if (other.gameObject.CompareTag("Respawn"))
+        {
+            isGrounded = true;
+        }
+    }
+    private void OnCollisionExit(Collision other)
+    {
+        if (other.gameObject.CompareTag("Respawn"))
+        {
+            isGrounded = false;
+        }
     }
 }

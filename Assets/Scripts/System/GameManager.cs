@@ -8,7 +8,6 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        // Setup Singleton
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -17,23 +16,19 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
-//   void Start()
-//   {
-//     GameObject enemy = GameObject.FindWithTag("Enemy");
-//           Debug.Log(enemy);
-//             // Setup Singleton
-//         if (enemy != null && enemy != this)
-//         {
-//             Destroy(gameObject);
-//             return;
-//         }
-//             // Instantiate the prefab with default rotation
-//             Instantiate(objectToSpawn, spawnPosition, Quaternion.identity);
-//   }
-
-  public void AddScore(int amount)
+    public void AddScore(int amount)
     {
         score += amount;
         Debug.Log("Score: " + score);
+    }
+
+    public void GameOver()
+    {
+        Debug.Log("Game Over!");
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 }
