@@ -4,7 +4,11 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    private int score = 0;
+    private int score;
+    private int lives;
+
+    public int Score => score;
+    public int Lives => lives;
 
     private void Awake()
     {
@@ -20,6 +24,16 @@ public class GameManager : MonoBehaviour
     {
         score += amount;
         Debug.Log("Score: " + score);
+    }
+    
+    public void LoseLife()
+    {
+        lives--;
+
+        if (lives == 0)
+        {
+            GameOver();
+        }
     }
 
     public void GameOver()
