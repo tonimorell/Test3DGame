@@ -17,8 +17,9 @@ public class Enemy : MonoBehaviour
     {
         if (collision.collider.CompareTag("Player"))
         {
-            GameManager.Instance.GameOver();
-            return;
+            GameManager.Instance.LoseLife();
+            // GameManager.Instance.GameOver();
+            // return;
         }
 
         if (isDestroying)

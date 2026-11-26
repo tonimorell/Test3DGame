@@ -4,8 +4,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    private int score;
-    private int lives;
+    private int score = 0;
+    private int lives = 3;
 
     public int Score => score;
     public int Lives => lives;
